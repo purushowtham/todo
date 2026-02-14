@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>To-Do List</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <h1>My To-Do List</h1>
+    
+    <a th:href="@{/todos/new}" class="btn">Add New Todo</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="todo : ${todos}">
+                <td th:text="${todo.title}">Task</td>
+                <td th:text="${todo.description}">Description</td>
+                <td th:text="${todo.completed ? 'Completed' : 'Pending'}">Pending</td>
+                <td>
+                    <a th:href="@{/todos/edit/{id}(id=${todo.id})}">Edit</a>
+                    <a th:href="@{/todos/delete/{id}(id=${todo.id})}" class="btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
